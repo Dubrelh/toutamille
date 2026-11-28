@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tests de conformité — Huafeng Tout à 1000 FCFA</title>
+  <meta name="description" content="Suite de tests automatisés dans le navigateur pour la logique du panier et le filtrage des produits.">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .test-suite-header {
+      background-color: var(--color-surface);
+      border-radius: var(--radius-card);
+      box-shadow: var(--shadow-card);
+      padding: 20px;
+      margin-bottom: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    @media (min-width: 640px) {
+      .test-suite-header {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+
+    .test-badge-summary {
+      font-family: var(--font-heading);
+      font-size: 1.05rem;
+      font-weight: 800;
+      padding: 6px 16px;
+      border-radius: var(--radius-badge);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .badge-success-all {
+      background-color: #E8F9EE;
+      color: #1E7E34;
+    }
+
+    .badge-failed-some {
+      background-color: #F8D7DA;
+      color: #721C24;
+    }
+
+    .test-card {
+      background-color: var(--color-surface);
+      border-radius: var(--radius-card);
+      box-shadow: var(--shadow-card);
+      padding: 14px 18px;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .test-status-pill {
+      font-family: var(--font-heading);
+      font-size: 0.8rem;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: var(--radius-badge);
+      text-transform: uppercase;
+    }
+
+    .status-pass {
+      background-color: #E8F9EE;
+      color: #1E7E34;
+    }
+
+    .status-fail {
+      background-color: #F8D7DA;
+      color: #721C24;
+    }
+
+    .test-info {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .test-title {
+      font-weight: 700;
+      font-size: 0.96rem;
+    }
+
+    .test-desc {
+      font-size: 0.84rem;
+      color: var(--color-muted);
+    }
+  </style>
+</head>
+<body>
+  <!-- En-tête généré par layout.js (Navbar Jaune) -->
+  <div id="layout-header"></div>
+
+  <main id="main-content">
+    <!-- Bannière Tests -->
+    <section class="full-width-banner" aria-label="Bannière Tests">
+      <img src="assets/rayon-electronique.webp" alt="Accessoires électroniques du catalogue Huafeng — visuel illustratif" class="banner-bg-img" onerror="this.onerror=null; this.src='assets/placeholder.svg';">
+      <div class="banner-overlay"></div>
+      <div class="banner-content-wrapper">
+        <nav aria-label="Fil d'Ariane" style="margin-bottom: 8px;">
+          <p style="font-size: 0.88rem; color: #FAF8F5;">
+            <a href="index.html" style="text-decoration: underline; color: var(--color-accent);">Accueil</a> &gt; <span>Tests navigateur</span>
+          </p>
+        </nav>
+        <span class="banner-badge">VALIDATION FRONT-END</span>
+        <h1 class="banner-title" style="font-size: 1.7rem;">Banc d'Essai &amp; Tests Navigateur</h1>
+        <p class="banner-desc" style="font-size: 0.92rem; margin-bottom: 0;">
+          Validation automatique des fonctions du panier, de la résilience du stockage, de la gestion des quantités et des filtres.
+        </p>
+      </div>
+    </section>
+
+    <div class="container" style="padding-top: 18px;">
+      <section class="section" style="padding-top: 0;">
+        <!-- Résumé des tests -->
+        <div class="test-suite-header">
+          <div>
+            <div id="test-summary-badge" class="test-badge-summary badge-success-all">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+              <span id="test-summary-text">Exécution en cours...</span>
+            </div>
+            <p class="text-muted" style="font-size: 0.88rem; margin-top: 6px;" id="test-summary-details">
+              Calcul des assertions unitaires...
+            </p>
+          </div>
+          <div>
+            <button type="button" class="btn btn-primary btn-sm" id="btn-rerun-tests">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"></polyline><polyline points="1 20 1 14 7 14"></polyline><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path></svg>
+              <span>Relancer les tests</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Liste détaillée des tests -->
+        <div id="tests-list-container">
+          <!-- Rempli dynamiquement -->
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Pied de page généré par layout.js (Footer Jaune) -->
+  <div id="layout-footer"></div>
+
+  <!-- Scripts -->
+  <script src="js/data.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/ui.js"></script>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      function runAllBrowserTests() {
+        var results = [];
+        var D = window.HuafengData;
+        var C = window.HuafengCart;
+
+        function assert(cond, msg) {
+          if (!cond) throw new Error(msg || 'Assertion failed');
+        }
+
+        function createMockStorage(init) {
+          var store = {};
+          if (init) {
+            for (var k in init) store[k] = String(init[k]);
+          }
+          return {
+            getItem: function (k) { return store.hasOwnProperty(k) ? store[k] : null; },
+            setItem: function (k, v) { store[k] = String(v); },
+            removeItem: function (k) { delete store[k]; }
+          };
+        }
+
+        function testCase(name, desc, fn) {
+          try {
+            fn();
+            results.push({ name: name, desc: desc, pass: true });
+          } catch (e) {
+            results.push({ name: name, desc: desc, pass: false, error: e.message });
+          }
+        }
+
+        testCase('Prix unique garanti de 1 000 FCFA', 'Chaque article du catalogue coûte 1000 FCFA', function () {
+          var all = D.getAllProducts();
+          assert(all.length >= 10, 'Doit contenir au moins 10 articles');
+          for (var i = 0; i < all.length; i++) {
+            assert(all[i].prix === 1000, 'Produit ' + all[i].id + ' à 1000 F');
+          }
+        });
+
+        testCase('Ajout d\'un article au panier', 'Ajout unitaire dans un panier vide', function () {
+          var cart = C.addItem([], 'casserole-inox-16', 1, D);
+          assert(cart.length === 1 && cart[0].quantity === 1, 'Article ajouté');
+          assert(C.getTotalPrice(cart, D) === 1000, 'Prix 1000 F');
+        });
+
+        testCase('Cumul des quantités sur le même article', 'Incrémente la quantité si le produit est déjà présent', function () {
+          var cart = [];
+          cart = C.addItem(cart, 'casserole-inox-16', 2, D);
+          cart = C.addItem(cart, 'casserole-inox-16', 3, D);
+          assert(cart.length === 1 && cart[0].quantity === 5, 'Quantité cumulée à 5');
+          assert(C.getTotalPrice(cart, D) === 5000, 'Total prix 5000 F');
+        });
+
+        testCase('Rejet des quantités non valides', 'Les quantités nulles ou négatives ne modifient pas le panier', function () {
+          var cart = [{ productId: 'casserole-inox-16', quantity: 2 }];
+          var r1 = C.addItem(cart, 'casserole-inox-16', 0, D);
+          assert(r1[0].quantity === 2, 'Quantité 0 ignorée');
+          var r2 = C.addItem(cart, 'casserole-inox-16', -4, D);
+          assert(r2[0].quantity === 2, 'Quantité négative ignorée');
+        });
+
+        testCase('Protection contre les produits inconnus', 'Un ID inexistant n\'est pas ajouté au panier', function () {
+          var cart = C.addItem([], 'produit-introuvable-999', 1, D);
+          assert(cart.length === 0, 'Le panier reste vide');
+        });
+
+        testCase('Mise à jour directe de la quantité', 'Ajustement numérique et suppression si quantité 0', function () {
+          var cart = [{ productId: 'casserole-inox-16', quantity: 2 }];
+          cart = C.updateQuantity(cart, 'casserole-inox-16', 4);
+          assert(cart[0].quantity === 4, 'Nouvelle quantité 4');
+          cart = C.updateQuantity(cart, 'casserole-inox-16', 0);
+          assert(cart.length === 0, 'Article supprimé à 0');
+        });
+
+        testCase('Suppression d\'un article du panier', 'Retire l\'élément sélectionné', function () {
+          var cart = [
+            { productId: 'casserole-inox-16', quantity: 2 },
+            { productId: 'cable-charge-65w', quantity: 1 }
+          ];
+          cart = C.removeItem(cart, 'casserole-inox-16');
+          assert(cart.length === 1 && cart[0].productId === 'cable-charge-65w', 'Reste le bon article');
+        });
+
+        testCase('Vider l\'intégralité du panier', 'Réinitialisation propre du panier', function () {
+          var cart = [{ productId: 'casserole-inox-16', quantity: 3 }];
+          var empty = C.clearCart(cart);
+          assert(empty.length === 0, 'Panier vidé');
+        });
+
+        testCase('Formatage des prix en FCFA', 'Séparateur de milliers propre', function () {
+          assert(C.formatPrice(1000) === '1 000 FCFA', '1 000 FCFA');
+          assert(C.formatPrice(25000) === '25 000 FCFA', '25 000 FCFA');
+        });
+
+        testCase('Résilience face à un stockage corrompu', 'Gère le JSON invalide et assainit les entrées', function () {
+          var brokenStorage = createMockStorage({ huafeng_cart_v1: '{ malformed :: [}' });
+          var loaded = C.loadCart('huafeng_cart_v1', brokenStorage, D);
+          assert(Array.isArray(loaded) && loaded.length === 0, 'Retourne tableau vide');
+
+          var dirtyStorage = createMockStorage({
+            huafeng_cart_v1: JSON.stringify([
+              null,
+              { productId: 'casserole-inox-16', quantity: -10 },
+              { productId: 'inconnu', quantity: 2 },
+              { productId: 'cable-charge-65w', quantity: 4 }
+            ])
+          });
+          var sanitized = C.loadCart('huafeng_cart_v1', dirtyStorage, D);
+          assert(sanitized.length === 1 && sanitized[0].productId === 'cable-charge-65w', 'Garde le bon article');
+        });
+
+        testCase('Sauvegarde et persistance', 'Sauvegarde sécurisée dans le stockage', function () {
+          var mock = createMockStorage();
+          var cart = [{ productId: 'casserole-inox-16', quantity: 2 }];
+          var ok = C.saveCart(cart, 'test_key', mock);
+          assert(ok === true, 'Succès sauvegarde');
+          var reloaded = C.loadCart('test_key', mock, D);
+          assert(reloaded.length === 1 && reloaded[0].quantity === 2, 'Données intactes');
+        });
+
+        testCase('Filtrage par rayon', 'Isole les produits d\'un rayon spécifique', function () {
+          var list = D.filterProducts({ rayon: 'cuisine' });
+          assert(list.length > 0, 'Articles cuisine trouvés');
+        });
+
+        testCase('Filtrage des nouveautés', 'Isole les produits ayant nouveau=true', function () {
+          var news = D.filterProducts({ onlyNew: true });
+          assert(news.length > 0, 'Nouveautés trouvées');
+        });
+
+        testCase('Recherche insensible à la casse et aux accents', 'Recherche de "poele" trouve "poêle", "ÉCOUTEUR" trouve "écouteur"', function () {
+          var res1 = D.filterProducts({ search: 'poele' });
+          assert(res1.some(function (p) { return p.id === 'poele-antiadhesive-20'; }), 'poele -> poêle');
+          var res2 = D.filterProducts({ search: 'ÉCOUTEURS' });
+          assert(res2.some(function (p) { return p.id === 'ecouteurs-filaires-ergo'; }), 'ÉCOUTEURS -> écouteurs');
+        });
+
+        testCase('Recherche sans aucun résultat', 'Retourne un tableau vide proprement', function () {
+          var res = D.filterProducts({ search: 'chaine-introuvable-xyz' });
+          assert(Array.isArray(res) && res.length === 0, 'Tableau vide');
+        });
+
+        testCase('Combinaison rayon et recherche textuelle', 'Croise les deux critères', function () {
+          var res = D.filterProducts({ rayon: 'cuisine', search: 'silicone' });
+          assert(res.length > 0, 'Articles trouvés');
+        });
+
+        testCase('Calcul dynamique des compteurs de rayons', 'getRayonCount retourne la taille exacte', function () {
+          var cCuisine = D.getRayonCount('cuisine');
+          assert(cCuisine > 0, 'Compteur supérieur à 0');
+        });
+
+        testCase('Fonction de normalisation textuelle', 'Supprime les accents et met en minuscules', function () {
+          assert(D.normalizeText('Casserole À Induction') === 'casserole a induction', 'Normalisation réussie');
+        });
+
+        var container = document.getElementById('tests-list-container');
+        container.innerHTML = '';
+        var passCount = 0;
+
+        results.forEach(function (t) {
+          if (t.pass) passCount++;
+
+          var card = document.createElement('div');
+          card.className = 'test-card';
+          card.innerHTML = '' +
+            '<div class="test-info">' +
+              '<span class="test-title">' + escapeHtml(t.name) + '</span>' +
+              '<span class="test-desc">' + escapeHtml(t.desc) + (t.error ? ' — <strong>Erreur: ' + escapeHtml(t.error) + '</strong>' : '') + '</span>' +
+            '</div>' +
+            '<div>' +
+              '<span class="test-status-pill ' + (t.pass ? 'status-pass' : 'status-fail') + '">' +
+                (t.pass ? 'RÉUSSI' : 'ÉCHOUÉ') +
+              '</span>' +
+            '</div>';
+          container.appendChild(card);
+        });
+
+        var summaryBadge = document.getElementById('test-summary-badge');
+        var summaryText = document.getElementById('test-summary-text');
+        var summaryDetails = document.getElementById('test-summary-details');
+
+        if (passCount === results.length) {
+          summaryBadge.className = 'test-badge-summary badge-success-all';
+          summaryText.textContent = results.length + ' tests sur ' + results.length + ' réussis (100 %)';
+          summaryDetails.textContent = 'Tous les tests de conformité ont été validés avec succès dans votre navigateur.';
+        } else {
+          summaryBadge.className = 'test-badge-summary badge-failed-some';
+          summaryText.textContent = passCount + ' réussis / ' + (results.length - passCount) + ' échoués';
+          summaryDetails.textContent = 'Des anomalies ont été détectées. Vérifiez la liste ci-dessous.';
+        }
+      }
+
+      function escapeHtml(str) {
+        if (!str) return '';
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#039;');
+      }
+
+      var btnRerun = document.getElementById('btn-rerun-tests');
+      if (btnRerun) {
+        btnRerun.addEventListener('click', runAllBrowserTests);
+      }
+
+      runAllBrowserTests();
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aide & FAQ — Huafeng Tout à 1000 FCFA</title>
+  <meta name="description" content="Foire aux questions et informations pratiques sur le magasin Huafeng Tout à 1000 FCFA à Akwa Douche, Douala.">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .faq-item {
+      background-color: var(--color-surface);
+      border-radius: var(--radius-card);
+      box-shadow: var(--shadow-card);
+      overflow: hidden;
+    }
+
+    .faq-summary {
+      padding: 16px 18px;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--color-ink);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      user-select: none;
+      list-style: none;
+      min-height: 44px;
+    }
+
+    .faq-summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .faq-icon {
+      width: 28px;
+      height: 28px;
+      min-width: 28px;
+      border-radius: var(--radius-badge);
+      background-color: var(--color-surface-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--color-ink);
+      font-weight: 800;
+      transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .faq-item[open] .faq-icon {
+      transform: rotate(180deg);
+      background-color: var(--color-primary);
+      color: #FFFFFF;
+    }
+
+    .faq-content {
+      padding: 0 18px 16px 18px;
+      color: var(--color-muted);
+      font-size: 0.92rem;
+      line-height: 1.6;
+      border-top: 1px solid var(--color-surface-subtle);
+      padding-top: 12px;
+    }
+  </style>
+</head>
+<body>
+  <!-- En-tête généré par layout.js (Navbar Jaune) -->
+  <div id="layout-header"></div>
+
+  <main id="main-content">
+    <!-- Bannière FAQ -->
+    <section class="full-width-banner" aria-label="Bannière FAQ">
+      <img src="assets/rayon-beaute.webp" alt="Mise en scène d'articles du rayon Beauté — visuel illustratif du catalogue Huafeng" class="banner-bg-img" onerror="this.onerror=null; this.src='assets/placeholder.svg';">
+      <div class="banner-overlay"></div>
+      <div class="banner-content-wrapper">
+        <nav aria-label="Fil d'Ariane" style="margin-bottom: 8px;">
+          <p style="font-size: 0.88rem; color: #FAF8F5;">
+            <a href="index.html" style="text-decoration: underline; color: var(--color-accent);">Accueil</a> &gt; <span>Aide &amp; FAQ</span>
+          </p>
+        </nav>
+        <span class="banner-badge">QUESTIONS FRÉQUENTES</span>
+        <h1 class="banner-title" style="font-size: 1.7rem;">Aide &amp; Foire Aux Questions</h1>
+        <p class="banner-desc" style="font-size: 0.92rem; margin-bottom: 12px;">
+          Toutes les réponses à vos interrogations sur notre magasin physique à Akwa Douche, le prix unique et nos arrivages.
+        </p>
+        <div class="banner-actions">
+          <a href="https://wa.me/237691855151" class="btn btn-primary btn-sm" target="_blank" rel="noopener noreferrer">
+            <span>Écrire sur WhatsApp</span>
+          </a>
+          <a href="rayons.html" class="btn btn-accent btn-sm">Voir les rayons</a>
+        </div>
+      </div>
+    </section>
+
+    <div class="container" style="padding-top: 18px;">
+      <section class="section" style="padding-top: 0;">
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary class="faq-summary">
+              <span>Où est situé exactement le magasin Huafeng ?</span>
+              <div class="faq-icon" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </div>
+            </summary>
+            <div class="faq-content">
+              <p>
+                Le magasin est situé à <strong>Akwa, au carrefour Douche à Douala (Cameroun)</strong>. Pour obtenir un repère précis avant votre visite, contactez-nous sur WhatsApp.
+              </p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-summary">
+              <span>Quel est le prix des articles vendus ?</span>
+              <div class="faq-icon" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </div>
+            </summary>
+            <div class="faq-content">
+              <p>
+                Le concept repose sur un prix unique strict : <strong>tous les articles sont vendus à 1 000 FCFA l'unité</strong>. Aucun article en rayon n'est vendu au-dessus de ce prix.
+              </p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-summary">
+              <span>Quels sont les horaires d'ouverture du magasin ?</span>
+              <div class="faq-icon" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </div>
+            </summary>
+            <div class="faq-content">
+              <p>
+                Les horaires peuvent varier. Pour vérifier si le magasin est ouvert avant de vous déplacer, écrivez directement sur WhatsApp au +237 6 91 85 51 51.
+              </p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-summary">
+              <span>Peut-on acheter en ligne ou se faire livrer à domicile ?</span>
+              <div class="faq-icon" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </div>
+            </summary>
+            <div class="faq-content">
+              <p>
+                Les achats se font dans le magasin physique à Akwa. Pour savoir si une livraison est disponible, contactez l'équipe avant votre déplacement.<br>
+                Ce site web est un site de <em>démonstration front-end non officiel</em> conçu pour présenter les rayons et permettre de simuler un panier de commande sans transaction réelle.
+              </p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-summary">
+              <span>Quels sont les modes de paiement acceptés en caisse ?</span>
+              <div class="faq-icon" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </div>
+            </summary>
+            <div class="faq-content">
+              <p>Pour confirmer les moyens de paiement acceptés, contactez l'équipe sur WhatsApp ou renseignez-vous en caisse.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-summary">
+              <span>Est-il possible d'échanger un article acheté ?</span>
+              <div class="faq-icon" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </div>
+            </summary>
+            <div class="faq-content">
+              <p>Les conditions d'échange ou de retour sont à vérifier auprès de l'équipe en magasin avant l'achat.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-summary">
+              <span>Comment suivre les vidéos de déballage et les arrivages ?</span>
+              <div class="faq-icon" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </div>
+            </summary>
+            <div class="faq-content">
+              <p>
+                Suivez les actualités et arrivages sur <a href="https://web.facebook.com/profile.php?id=61595524619153" target="_blank" rel="noopener noreferrer" style="color: var(--color-primary); font-weight: 700; text-decoration: underline;">la page Facebook de Huafeng</a> ou contactez directement l'équipe via <strong>WhatsApp au +237 6 91 85 51 51</strong>.
+              </p>
+            </div>
+          </details>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Pied de page généré par layout.js (Footer Jaune) -->
+  <div id="layout-footer"></div>
+
+  <!-- Scripts -->
+  <script src="js/data.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/ui.js"></script>
+</body>
+</html>

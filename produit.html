@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Détail Produit — Huafeng Tout à 1000 FCFA</title>
+  <meta name="description" content="Fiche détaillée de l'article au magasin Huafeng Tout à 1000 FCFA à Akwa Douche, Douala.">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- En-tête généré par layout.js (Navbar Jaune) -->
+  <div id="layout-header"></div>
+
+  <main id="main-content">
+    <!-- Bannière immersive pleine largeur -->
+    <section class="full-width-banner" aria-label="Bannière Produit">
+      <img id="detail-banner-img" src="assets/rayon-cuisine.webp" alt="Articles du rayon Cuisine présentés avec le tarif unique de 1 000 FCFA — visuel illustratif" class="banner-bg-img" onerror="this.onerror=null; this.src='assets/placeholder.svg';">
+      <div class="banner-overlay"></div>
+      <div class="banner-content-wrapper">
+        <nav aria-label="Fil d'Ariane" style="margin-bottom: 10px;">
+          <p style="font-size: 0.9rem; color: #FAF8F5;">
+            <a href="index.html" style="text-decoration: underline; color: var(--color-accent);">Accueil</a> &gt; 
+            <a href="rayons.html" style="text-decoration: underline; color: var(--color-accent);">Rayons</a> &gt; 
+            <a id="breadcrumb-rayon-link" href="rayons.html" style="text-decoration: underline; color: var(--color-accent);">Rayon</a> &gt; 
+            <span id="breadcrumb-product-name">Produit</span>
+          </p>
+        </nav>
+        <span class="banner-badge" id="detail-badge-status">DISPONIBLE EN MAGASIN</span>
+        <h1 class="banner-title" id="detail-banner-title">Détail de l'article</h1>
+        <p class="banner-desc">Prix unique transparent : 1 000 FCFA par article à Akwa Douche, Douala.</p>
+      </div>
+    </section>
+
+    <div class="container">
+      <section class="section">
+        <!-- Fiche Produit Détaillée -->
+        <div class="product-detail-layout" id="product-detail-box">
+          <!-- Galerie Photo -->
+          <div class="product-detail-gallery">
+            <img id="detail-img" src="assets/placeholder.svg" alt="Photo du produit" class="product-detail-main-img" onerror="this.onerror=null; this.src='assets/placeholder.svg';">
+          </div>
+
+          <!-- Infos et Achat -->
+          <div class="product-detail-info">
+            <div>
+              <span id="detail-rayon" style="font-size: 0.82rem; font-weight: 700; color: var(--color-muted); text-transform: uppercase;">RAYON</span>
+              <h2 id="detail-name" style="font-size: 1.5rem; margin-top: 4px; color: var(--color-ink);">Nom de l'article</h2>
+            </div>
+
+            <div style="background-color: var(--color-surface-subtle); padding: 12px 16px; border-radius: var(--radius-card); display: flex; align-items: baseline; justify-content: space-between;">
+              <div>
+                <span style="font-size: 0.85rem; color: var(--color-muted);">Prix unitaire magasin :</span>
+                <div class="product-detail-price" id="detail-price">1 000 FCFA</div>
+              </div>
+              <span style="font-size: 0.78rem; font-weight: 800; background-color: var(--color-accent); color: var(--color-ink); padding: 3px 8px; border-radius: var(--radius-sm);">PRIX FIXE</span>
+            </div>
+
+            <div>
+              <h3 style="font-size: 1.05rem; margin-bottom: 6px;">Description &amp; Caractéristiques</h3>
+              <p class="text-muted" id="detail-desc" style="line-height: 1.6;">
+                Article sélectionné pour son utilité quotidienne et sa durabilité. Disponible immédiatement en rayon à Akwa Douche, Douala.
+              </p>
+            </div>
+
+            <div style="font-size: 0.9rem; color: var(--color-ink); background-color: #E8F9EE; padding: 10px 14px; border-radius: var(--radius-sm); display: flex; align-items: center; gap: 8px;">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1E7E34" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+              <span><strong>Retrait en magasin :</strong> Akwa, Douche, Douala. Paiement en caisse.</span>
+            </div>
+
+            <!-- Contrôle Quantité et Ajout Panier -->
+            <div style="display: flex; flex-direction: column; gap: 10px; margin-top: 6px;">
+              <div style="display: flex; align-items: center; gap: 12px;">
+                <label for="detail-qty-display" style="font-weight: 700; font-size: 0.95rem;">Quantité :</label>
+                <div class="qty-control" style="width: 130px; height: 38px;">
+                  <button type="button" class="qty-btn" id="btn-detail-minus" aria-label="Diminuer">−</button>
+                  <span class="qty-display" id="detail-qty-display">1</span>
+                  <button type="button" class="qty-btn" id="btn-detail-plus" aria-label="Augmenter">+</button>
+                </div>
+                <div style="font-size: 0.95rem; font-weight: 700; color: var(--color-primary);" id="detail-subtotal">
+                  Sous-total : 1 000 FCFA
+                </div>
+              </div>
+
+              <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 6px;">
+                <button type="button" class="btn btn-primary" id="btn-detail-add-cart" style="flex: 1; min-height: 44px;">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+                  <span>Ajouter au panier</span>
+                </button>
+                <a href="panier.html" class="btn btn-accent" style="min-height: 44px;">
+                  <span>Voir le panier</span>
+                </a>
+              </div>
+
+              <div>
+                <a id="btn-detail-wa" href="https://wa.me/237691855151" class="btn btn-secondary" style="width: 100%;" target="_blank" rel="noopener noreferrer">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="#25D366"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.711 2.598 2.664-.699c.971.53 1.77.813 2.796.813h.005c3.179 0 5.767-2.586 5.768-5.766 0-3.18-2.588-5.766-5.773-5.766zm3.364 8.167c-.14.394-.813.729-1.127.776-.307.045-.694.077-2.222-.555-1.956-.807-3.21-2.8-3.308-2.93-.097-.13-1.026-1.365-1.026-2.602 0-1.238.647-1.848.877-2.096.23-.247.502-.309.67-.309.167 0 .334.002.48.01.154.007.362-.058.566.432.21.503.714 1.745.777 1.872.063.128.105.277.021.444-.084.167-.126.27-.25.418-.126.148-.264.331-.377.444-.125.126-.256.262-.11.512.146.251.65 1.073 1.393 1.735.957.852 1.764 1.116 2.015 1.241.251.126.398.105.545-.063.146-.167.627-.732.795-.983.167-.251.334-.209.564-.126.23.084 1.463.69 1.714.816.251.125.418.188.48.293.063.104.063.606-.077 1.001zM12 2C6.477 2 2 6.477 2 12c0 1.89.525 3.66 1.438 5.168L2 22l4.98-1.306A9.957 9.957 0 0012 22c5.523 0 10-4.477 10-10S17.523 2 12 2z"/></svg>
+                  <span>Demander confirmation sur WhatsApp</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section Produits Similaires -->
+      <section class="section" style="padding-top: 0; padding-bottom: 48px;">
+        <div class="section-header">
+          <div>
+            <h3 class="section-title">Autres articles dans le même rayon</h3>
+            <p class="section-desc">Découvrez d'autres sélections à 1 000 FCFA dans ce rayon.</p>
+          </div>
+          <a id="btn-see-full-rayon" href="rayons.html" class="btn btn-secondary btn-sm">Voir tout le rayon</a>
+        </div>
+
+        <div class="products-grid" id="similar-products-grid">
+          <!-- Rempli dynamiquement -->
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Pied de page généré par layout.js (Footer Jaune) -->
+  <div id="layout-footer"></div>
+
+  <!-- Scripts -->
+  <script src="js/data.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/ui.js"></script>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      if (!window.HuafengData || !window.HuafengCart || !window.HuafengUI) return;
+
+      var bannerImages = {
+        'cuisine': 'assets/rayon-cuisine.webp',
+        'maison': 'assets/rayon-maison.webp',
+        'electronique': 'assets/rayon-electronique.webp',
+        'beaute': 'assets/rayon-beaute.webp'
+      };
+      var bannerAlts = {
+        'cuisine': "Articles du rayon Cuisine présentés avec le tarif unique de 1 000 FCFA — visuel illustratif",
+        'maison': "Articles de décoration du rayon Maison — visuel illustratif du catalogue Huafeng",
+        'electronique': "Accessoires électroniques du catalogue Huafeng — visuel illustratif",
+        'beaute': "Articles du rayon Beauté et soins — visuel illustratif du catalogue Huafeng"
+      };
+
+      // 1. Lire l'ID produit depuis l'URL ?id=
+      var urlParams = new URLSearchParams(window.location.search);
+      var productId = urlParams.get('id');
+      var product = HuafengData.getProductById(productId);
+
+      // Fallback sur le 1er produit si manquant ou invalide
+      if (!product) {
+        var all = HuafengData.getAllProducts();
+        product = all[0];
+      }
+
+      var rayon = HuafengData.getRayonById(product.rayon);
+      var rayonName = rayon ? rayon.nom : product.rayon;
+
+      // 2. Mettre à jour les données dans la page
+      document.title = product.nom + ' — Huafeng Tout à 1000 FCFA';
+      document.getElementById('breadcrumb-product-name').textContent = product.nom;
+      document.getElementById('detail-banner-title').textContent = product.nom;
+      document.getElementById('detail-name').textContent = product.nom;
+      document.getElementById('detail-rayon').textContent = 'RAYON ' + rayonName.toUpperCase();
+      document.getElementById('detail-img').src = product.image;
+      document.getElementById('detail-img').alt = product.nom;
+
+      if (product.nouveau) {
+        document.getElementById('detail-badge-status').textContent = 'NOUVEAU DÉBALLAGE';
+      }
+
+      // Bannière et liens
+      var bannerEl = document.getElementById('detail-banner-img');
+      if (bannerEl && bannerImages[product.rayon]) {
+        bannerEl.src = bannerImages[product.rayon];
+        bannerEl.alt = bannerAlts[product.rayon];
+      }
+
+      var rayonBreadcrumb = document.getElementById('breadcrumb-rayon-link');
+      if (rayonBreadcrumb) {
+        rayonBreadcrumb.href = 'rayon.html?r=' + encodeURIComponent(product.rayon);
+        rayonBreadcrumb.textContent = rayonName;
+      }
+
+      var btnSeeFullRayon = document.getElementById('btn-see-full-rayon');
+      if (btnSeeFullRayon) {
+        btnSeeFullRayon.href = 'rayon.html?r=' + encodeURIComponent(product.rayon);
+      }
+
+      var btnWa = document.getElementById('btn-detail-wa');
+      if (btnWa) {
+        var waMsg = encodeURIComponent('Bonjour Huafeng Akwa, je souhaite vérifier la disponibilité de l\'article : ' + product.nom + ' (1000 FCFA)');
+        btnWa.href = 'https://wa.me/237691855151?text=' + waMsg;
+      }
+
+      // 3. Gestion de la quantité et de l'ajout panier
+      var qty = 1;
+      var qtyDisplay = document.getElementById('detail-qty-display');
+      var subtotalDisplay = document.getElementById('detail-subtotal');
+      var btnMinus = document.getElementById('btn-detail-minus');
+      var btnPlus = document.getElementById('btn-detail-plus');
+      var btnAdd = document.getElementById('btn-detail-add-cart');
+
+      function updateQtyDisplay() {
+        qtyDisplay.textContent = qty;
+        subtotalDisplay.textContent = 'Sous-total : ' + HuafengCart.formatPrice(qty * 1000);
+      }
+
+      btnPlus.addEventListener('click', function () {
+        qty++;
+        updateQtyDisplay();
+      });
+
+      btnMinus.addEventListener('click', function () {
+        if (qty > 1) {
+          qty--;
+          updateQtyDisplay();
+        }
+      });
+
+      btnAdd.addEventListener('click', function () {
+        var currentCart = HuafengCart.loadCart();
+        var updated = HuafengCart.addItem(currentCart, product.id, qty, HuafengData);
+        HuafengCart.saveCart(updated);
+
+        // Feedback visuel
+        btnAdd.style.backgroundColor = '#1E7E34';
+        btnAdd.innerHTML = '' +
+          '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>' +
+          '<span>Ajouté (' + qty + ') au panier !</span>';
+
+        setTimeout(function () {
+          btnAdd.style.backgroundColor = '';
+          btnAdd.innerHTML = '' +
+            '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>' +
+            '<span>Ajouter au panier</span>';
+        }, 1400);
+
+        window.dispatchEvent(new CustomEvent('huafeng:cart-updated'));
+
+        if (window.HuafengLayout) {
+          HuafengLayout.showCartToast('Ajouté : ' + qty + 'x ' + product.nom + ' (1 000 F)');
+        }
+      });
+
+      // 4. Articles similaires
+      var similarContainer = document.getElementById('similar-products-grid');
+      if (similarContainer) {
+        var sameRayon = HuafengData.getProductsByRayon(product.rayon).filter(function (p) {
+          return p.id !== product.id;
+        });
+        HuafengUI.renderProductsGrid(similarContainer, sameRayon.slice(0, 4));
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Les Rayons du Magasin — Huafeng Tout à 1000 FCFA</title>
+  <meta name="description" content="Découvrez tous les rayons de Huafeng Tout à 1000 FCFA à Akwa Douche, Douala : Cuisine, Maison, Petit Électronique et Beauté.">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- En-tête généré par layout.js (Navbar Jaune) -->
+  <div id="layout-header"></div>
+
+  <main id="main-content">
+    <!-- Bannière Immersive Pleine Largeur (Police proportionnée) -->
+    <section class="full-width-banner" aria-label="Bannière Les Rayons">
+      <img src="assets/rayon-cuisine.webp" alt="Articles de cuisine présentés avec le tarif unique de 1 000 FCFA — visuel illustratif du catalogue" class="banner-bg-img" onerror="this.onerror=null; this.src='assets/placeholder.svg';">
+      <div class="banner-overlay"></div>
+      <div class="banner-content-wrapper">
+        <nav aria-label="Fil d'Ariane" style="margin-bottom: 8px;">
+          <p style="font-size: 0.88rem; color: #FAF8F5;">
+            <a href="index.html" style="text-decoration: underline; color: var(--color-accent);">Accueil</a> &gt; <span>Les Rayons</span>
+          </p>
+        </nav>
+        <span class="banner-badge">UNIVERS DU MAGASIN</span>
+        <h1 class="banner-title" style="font-size: 1.7rem;">Les Rayons du Magasin Huafeng</h1>
+        <p class="banner-desc" style="font-size: 0.92rem; margin-bottom: 0;">
+          Explorez nos 4 univers : Cuisine, Maison, Petit Électronique et Beauté. Tout est au tarif fixe de 1 000 FCFA l'unité.
+        </p>
+      </div>
+    </section>
+
+    <div class="container" style="padding-top: 18px;">
+      <!-- Grille des 4 Rayons -->
+      <section class="section" style="padding-top: 0;">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">Les 4 Univers</h2>
+            <p class="section-desc">Choisissez un univers pour voir l'ensemble de ses références disponibles.</p>
+          </div>
+        </div>
+
+        <div class="rayons-grid" id="rayons-grid-container">
+          <!-- Rempli immédiatement par ui.js -->
+        </div>
+      </section>
+
+      <!-- Recherche dans tout le catalogue -->
+      <section class="section" style="padding-top: 10px;">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">Recherche dans Tous les Rayons</h2>
+            <p class="section-desc">Cliquez sur un produit pour voir sa fiche ou ajoutez-le directement.</p>
+          </div>
+        </div>
+
+        <!-- Filtres et Recherche -->
+        <div class="filter-bar">
+          <div class="search-box">
+            <input type="search" id="catalog-search" class="search-input" placeholder="Rechercher une casserole, un câble, un vase..." aria-label="Recherche textuelle dans le catalogue">
+            <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+          </div>
+          <div class="filter-pills" id="rayon-filter-pills">
+            <button type="button" class="pill-filter active" data-filter="all">Tous (<span id="count-all">0</span>)</button>
+            <button type="button" class="pill-filter" data-filter="cuisine">Cuisine (<span id="count-cuisine">0</span>)</button>
+            <button type="button" class="pill-filter" data-filter="maison">Maison (<span id="count-maison">0</span>)</button>
+            <button type="button" class="pill-filter" data-filter="electronique">Électronique (<span id="count-electronique">0</span>)</button>
+            <button type="button" class="pill-filter" data-filter="beaute">Beauté (<span id="count-beaute">0</span>)</button>
+          </div>
+        </div>
+
+        <!-- Grille des produits -->
+        <div class="products-grid" id="catalog-products-grid">
+          <!-- Rempli immédiatement -->
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Pied de page généré par layout.js (Footer Jaune) -->
+  <div id="layout-footer"></div>
+
+  <!-- Scripts -->
+  <script src="js/data.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/ui.js"></script>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      if (!window.HuafengData || !window.HuafengUI) return;
+
+      var rayonsContainer = document.getElementById('rayons-grid-container');
+      var rayons = HuafengData.getRayons();
+      rayons.forEach(function (r) {
+        var count = HuafengData.getRayonCount(r.id);
+        var card = HuafengUI.createRayonCard(r, count);
+        rayonsContainer.appendChild(card);
+      });
+
+      document.getElementById('count-all').textContent = HuafengData.getAllProducts().length;
+      document.getElementById('count-cuisine').textContent = HuafengData.getRayonCount('cuisine');
+      document.getElementById('count-maison').textContent = HuafengData.getRayonCount('maison');
+      document.getElementById('count-electronique').textContent = HuafengData.getRayonCount('electronique');
+      document.getElementById('count-beaute').textContent = HuafengData.getRayonCount('beaute');
+
+      var currentRayonFilter = '';
+      var searchInput = document.getElementById('catalog-search');
+      var catalogGrid = document.getElementById('catalog-products-grid');
+
+      function updateCatalog() {
+        var searchTerm = searchInput ? searchInput.value : '';
+        var criteria = {
+          rayon: currentRayonFilter,
+          search: searchTerm
+        };
+        var filtered = HuafengData.filterProducts(criteria);
+        HuafengUI.renderProductsGrid(catalogGrid, filtered);
+      }
+
+      if (searchInput) searchInput.addEventListener('input', updateCatalog);
+
+      var pills = document.querySelectorAll('#rayon-filter-pills .pill-filter');
+      pills.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          pills.forEach(function (b) { b.classList.remove('active'); });
+          btn.classList.add('active');
+          var filterVal = btn.getAttribute('data-filter');
+          currentRayonFilter = filterVal === 'all' ? '' : filterVal;
+          updateCatalog();
+        });
+      });
+
+      updateCatalog();
+    });
+  </script>
+</body>
+</html>

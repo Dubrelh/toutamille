@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Panier de commande — Huafeng Tout à 1000 FCFA</title>
+  <meta name="description" content="Votre panier de démonstration pour Huafeng Tout à 1000 FCFA à Akwa Douche, Douala.">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-color: rgba(17, 17, 17, 0.7);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      z-index: 200;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+
+    .modal-overlay.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal-card {
+      background-color: var(--color-surface);
+      border-radius: var(--radius-card);
+      max-width: 500px;
+      width: 100%;
+      padding: 24px;
+      box-shadow: var(--shadow-hover);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      transform: translateY(16px);
+      transition: transform 0.2s ease;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    .modal-overlay.active .modal-card {
+      transform: translateY(0);
+    }
+
+    .demo-alert-notice {
+      background-color: #FFF3CD;
+      color: #856404;
+      border-radius: var(--radius-sm);
+      padding: 12px;
+      font-size: 0.88rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <!-- En-tête généré par layout.js (Navbar Jaune) -->
+  <div id="layout-header"></div>
+
+  <main id="main-content">
+    <div class="container cart-page-heading">
+      <section class="section">
+        <div class="section-header">
+          <div>
+            <h1 class="section-title">Articles dans votre panier</h1>
+            <p class="section-desc">Chaque produit est calculé au prix unique strict de 1 000 FCFA.</p>
+          </div>
+          <div id="cart-header-actions" style="display: none; display: flex; gap: 8px; align-items: center;">
+            <button type="button" class="btn btn-secondary btn-sm" id="btn-clear-cart" style="color: var(--color-primary);">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
+              <span>Vider le panier</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- État Panier Vide -->
+        <div id="cart-empty-view" class="empty-state" style="display: none; background: #fff; border-radius: var(--radius-card); padding: 44px 20px; text-align: center; max-width: 540px; margin: 24px auto; box-shadow: var(--shadow-card);">
+          <div style="width: 60px; height: 60px; border-radius: var(--radius-sm); background-color: var(--color-surface-subtle); display: inline-flex; align-items: center; justify-content: center; margin-bottom: 14px; color: var(--color-primary);">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
+          </div>
+          <h2 style="font-size: 1.35rem; margin-bottom: 6px;">Votre panier est actuellement vide</h2>
+          <p class="text-muted" style="margin-bottom: 18px; font-size: 0.92rem;">
+            Vous n'avez pas encore d'article dans votre panier.
+          </p>
+
+          <div style="display: flex; flex-direction: column; gap: 10px; max-width: 320px; margin: 0 auto;">
+            <!-- Bouton test direct pour remplir en 1 clic -->
+            <button type="button" class="btn btn-primary" id="btn-demo-fill-cart">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg>
+              <span>Ajouter 3 articles pour tester le panier</span>
+            </button>
+            <a href="rayons.html" class="btn btn-secondary">Explorer le catalogue</a>
+          </div>
+        </div>
+
+        <!-- État Panier Rempli -->
+        <div id="cart-filled-view" class="cart-layout" style="display: none;">
+          <!-- Liste des articles -->
+          <div class="cart-items-card">
+            <h3 style="font-size: 1.15rem; margin-bottom: 12px; padding-bottom: 8px;">Détail de votre sélection</h3>
+            <div id="cart-items-list">
+              <!-- Rempli dynamiquement -->
+            </div>
+          </div>
+
+          <!-- Récapitulatif et Formulaire -->
+          <div class="cart-summary-card">
+            <h3 style="font-size: 1.15rem; margin-bottom: 12px; padding-bottom: 8px;">Récapitulatif</h3>
+
+            <div class="cart-summary-line">
+              <span class="text-muted">Total d'articles :</span>
+              <strong id="summary-items-count" style="font-size: 1.05rem;">0</strong>
+            </div>
+            <div class="cart-summary-line">
+              <span class="text-muted">Prix unitaire fixe :</span>
+              <strong style="color: var(--color-primary);">1 000 FCFA</strong>
+            </div>
+            <div class="cart-summary-line">
+              <span class="text-muted">Lieu de retrait :</span>
+              <strong>Magasin Akwa Douche</strong>
+            </div>
+            <div class="cart-summary-line cart-summary-total">
+              <span>Total à régler :</span>
+              <span style="font-family: var(--font-heading); font-size: 1.45rem; font-weight: 800; color: var(--color-primary);" id="summary-total-price">0 FCFA</span>
+            </div>
+
+            <form id="order-form" style="margin-top: 18px;" novalidate>
+              <h4 style="font-size: 0.98rem; margin-bottom: 10px;">Vos informations pour le retrait</h4>
+
+              <div class="form-group">
+                <label for="customer-name" class="form-label">Nom et Prénom *</label>
+                <input type="text" id="customer-name" class="form-input" placeholder="Ex: Jean Paul" required autocomplete="name">
+                <span class="form-error-msg" id="name-error" style="color: var(--color-primary); font-size: 0.8rem; display: none;">Veuillez renseigner votre nom.</span>
+              </div>
+
+              <div class="form-group">
+                <label for="customer-phone" class="form-label">Numéro de téléphone *</label>
+                <input type="tel" id="customer-phone" class="form-input" placeholder="Ex: 691 85 51 51" required autocomplete="tel">
+                <span class="form-error-msg" id="phone-error" style="color: var(--color-primary); font-size: 0.8rem; display: none;">Veuillez renseigner un numéro valide.</span>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">Point de retrait</label>
+                <input type="text" class="form-input" value="Magasin Huafeng — Akwa, Douche, Douala" disabled style="background-color: var(--color-surface-subtle); color: var(--color-ink); cursor: not-allowed; font-weight: 600;">
+              </div>
+
+              <div style="margin-top: 16px;">
+                <button type="submit" class="btn btn-primary" style="width: 100%; min-height: 44px;">
+                  <span>Valider la commande (Simulation)</span>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                </button>
+              </div>
+              <p style="font-size: 0.8rem; color: var(--color-muted); text-align: center; margin-top: 8px;">
+                Simulation de démonstration. Aucun paiement exigé en ligne.
+              </p>
+            </form>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Modal Récapitulatif Démo -->
+  <div id="order-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-card">
+      <div style="display: flex; align-items: center; justify-content: space-between;">
+        <span class="demo-banner-badge">Simulation Réussie</span>
+        <button type="button" class="btn-remove-item" id="btn-close-modal" aria-label="Fermer la fenêtre">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+      </div>
+
+      <div class="demo-alert-notice" role="alert">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+        <div>
+          <strong>Démonstration : aucune commande n'est envoyée.</strong><br>
+          Aucun paiement requis, aucune transmission réseau effectuée.
+        </div>
+      </div>
+
+      <div>
+        <h2 id="modal-title" style="font-size: 1.3rem; margin-bottom: 4px;">Récapitulatif de votre sélection</h2>
+        <p class="text-muted" style="font-size: 0.88rem;">
+          Numéro fictif : <strong id="modal-order-number" style="color: var(--color-primary); font-family: var(--font-heading); font-size: 1.1rem;">#HF-00000</strong>
+        </p>
+      </div>
+
+      <div style="background-color: var(--color-surface-subtle); border-radius: var(--radius-sm); padding: 14px; display: flex; flex-direction: column; gap: 6px; font-size: 0.92rem;">
+        <div><strong>Client :</strong> <span id="modal-client-name">-</span></div>
+        <div><strong>Téléphone :</strong> <span id="modal-client-phone">-</span></div>
+        <div><strong>Lieu de retrait :</strong> Magasin Huafeng (Akwa, Douche, Douala)</div>
+        <div><strong>Articles commandés :</strong> <span id="modal-client-count">-</span></div>
+        <div style="margin-top: 4px; padding-top: 6px; border-top: 1px solid rgba(0,0,0,0.1); font-size: 1.1rem;">
+          <strong>Total estimé sur place :</strong> <span id="modal-client-total" style="font-family: var(--font-heading); font-weight: 800; color: var(--color-primary);">0 FCFA</span>
+        </div>
+      </div>
+
+      <div style="display: flex; gap: 10px; margin-top: 8px;">
+        <button type="button" class="btn btn-primary" id="btn-modal-done" style="flex: 1;">Fermer</button>
+        <a href="rayons.html" class="btn btn-secondary" style="flex: 1;">Continuer la visite</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Pied de page généré par layout.js (Footer Jaune) -->
+  <div id="layout-footer"></div>
+
+  <!-- Scripts -->
+  <script src="js/data.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/ui.js"></script>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      if (!window.HuafengCart || !window.HuafengData) return;
+
+      var emptyView = document.getElementById('cart-empty-view');
+      var filledView = document.getElementById('cart-filled-view');
+      var headerActions = document.getElementById('cart-header-actions');
+      var itemsList = document.getElementById('cart-items-list');
+      var summaryCount = document.getElementById('summary-items-count');
+      var summaryTotal = document.getElementById('summary-total-price');
+      var btnClear = document.getElementById('btn-clear-cart');
+      var btnDemoFill = document.getElementById('btn-demo-fill-cart');
+
+      var modal = document.getElementById('order-modal');
+      var btnCloseModal = document.getElementById('btn-close-modal');
+      var btnModalDone = document.getElementById('btn-modal-done');
+      var orderForm = document.getElementById('order-form');
+
+      function refreshCartDisplay() {
+        var cart = HuafengCart.loadCart();
+        var totalCount = HuafengCart.getTotalCount(cart);
+
+        if (totalCount === 0) {
+          emptyView.style.display = 'block';
+          filledView.style.display = 'none';
+          headerActions.style.display = 'none';
+          return;
+        }
+
+        emptyView.style.display = 'none';
+        filledView.style.display = 'grid';
+        headerActions.style.display = 'flex';
+
+        summaryCount.textContent = totalCount + ' article' + (totalCount > 1 ? 's' : '');
+        summaryTotal.textContent = HuafengCart.formatPrice(HuafengCart.getTotalPrice(cart, HuafengData));
+
+        itemsList.innerHTML = '';
+        cart.forEach(function (item) {
+          var product = HuafengData.getProductById(item.productId);
+          if (!product) return;
+
+          var row = document.createElement('div');
+          row.className = 'cart-item-row';
+          row.setAttribute('data-product-id', product.id);
+
+          var lineTotal = item.quantity * product.prix;
+
+          row.innerHTML = '' +
+            '<a href="produit.html?id=' + encodeURIComponent(product.id) + '" class="cart-item-thumb">' +
+              '<img src="' + escapeHtml(product.image) + '" alt="' + escapeHtml(product.nom) + '" onerror="this.onerror=null; this.src=\'assets/placeholder.svg\';">' +
+            '</a>' +
+            '<div class="cart-item-info">' +
+              '<a href="produit.html?id=' + encodeURIComponent(product.id) + '" class="cart-item-name" style="color: var(--color-ink);">' + escapeHtml(product.nom) + '</a>' +
+              '<span style="font-weight: 700; color: var(--color-primary); font-size: 0.88rem;">1 000 FCFA l\'unité</span>' +
+              '<div style="font-family: var(--font-heading); font-size: 1.05rem; font-weight: 800; color: var(--color-ink); margin-top: 2px;">Sous-total : ' + HuafengCart.formatPrice(lineTotal) + '</div>' +
+            '</div>' +
+            '<div class="cart-item-actions">' +
+              '<div class="qty-control" style="background:#fff; box-shadow: 0 1px 3px rgba(0,0,0,0.1);">' +
+                '<button type="button" class="qty-btn btn-cart-minus" aria-label="Diminuer quantité">−</button>' +
+                '<span class="qty-display">' + item.quantity + '</span>' +
+                '<button type="button" class="qty-btn btn-cart-plus" aria-label="Augmenter quantité">+</button>' +
+              '</div>' +
+              '<button type="button" class="btn btn-sm btn-cart-remove" aria-label="Supprimer ' + escapeHtml(product.nom) + '" style="color: var(--color-primary); font-size: 0.8rem; padding: 4px 8px;">' +
+                '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>' +
+                '<span style="margin-left: 4px;">Supprimer</span>' +
+              '</button>' +
+            '</div>';
+
+          row.querySelector('.btn-cart-plus').addEventListener('click', function () {
+            var updated = HuafengCart.addItem(cart, product.id, 1, HuafengData);
+            HuafengCart.saveCart(updated);
+            window.dispatchEvent(new CustomEvent('huafeng:cart-updated'));
+            refreshCartDisplay();
+          });
+
+          row.querySelector('.btn-cart-minus').addEventListener('click', function () {
+            var updated = HuafengCart.updateQuantity(cart, product.id, item.quantity - 1);
+            HuafengCart.saveCart(updated);
+            window.dispatchEvent(new CustomEvent('huafeng:cart-updated'));
+            refreshCartDisplay();
+          });
+
+          row.querySelector('.btn-cart-remove').addEventListener('click', function () {
+            var updated = HuafengCart.removeItem(cart, product.id);
+            HuafengCart.saveCart(updated);
+            window.dispatchEvent(new CustomEvent('huafeng:cart-updated'));
+            refreshCartDisplay();
+            if (window.HuafengLayout) {
+              HuafengLayout.showCartToast('Article retiré du panier');
+            }
+          });
+
+          itemsList.appendChild(row);
+        });
+      }
+
+      // Bouton Démo pour ajouter 3 articles d'exemple en 1 clic
+      if (btnDemoFill) {
+        btnDemoFill.addEventListener('click', function () {
+          var demoItems = [
+            { id: 'casserole-inox-16', qty: 1 },
+            { id: 'cable-charge-65w', qty: 2 },
+            { id: 'vase-soliflore-rose', qty: 1 }
+          ];
+          var current = HuafengCart.loadCart();
+          demoItems.forEach(function (di) {
+            current = HuafengCart.addItem(current, di.id, di.qty, HuafengData);
+          });
+          HuafengCart.saveCart(current);
+          window.dispatchEvent(new CustomEvent('huafeng:cart-updated'));
+          refreshCartDisplay();
+          if (window.HuafengLayout) {
+            HuafengLayout.showCartToast('3 articles de test ajoutés au panier !');
+          }
+        });
+      }
+
+      // Vider tout le panier
+      if (btnClear) {
+        btnClear.addEventListener('click', function () {
+          if (confirm('Voulez-vous vider l\'ensemble de votre panier ?')) {
+            HuafengCart.saveCart([]);
+            window.dispatchEvent(new CustomEvent('huafeng:cart-updated'));
+            refreshCartDisplay();
+            if (window.HuafengLayout) {
+              HuafengLayout.showCartToast('Le panier a été vidé');
+            }
+          }
+        });
+      }
+
+      // Validation du formulaire de démonstration
+      if (orderForm) {
+        orderForm.addEventListener('submit', function (e) {
+          e.preventDefault();
+
+          var nameInput = document.getElementById('customer-name');
+          var phoneInput = document.getElementById('customer-phone');
+          var nameError = document.getElementById('name-error');
+          var phoneError = document.getElementById('phone-error');
+
+          var name = nameInput.value.trim();
+          var phone = phoneInput.value.trim();
+          var valid = true;
+
+          if (!name || name.length < 2) {
+            nameError.style.display = 'block';
+            valid = false;
+          } else {
+            nameError.style.display = 'none';
+          }
+
+          var cleanPhone = phone.replace(/[^0-9]/g, '');
+          if (!phone || cleanPhone.length < 8) {
+            phoneError.style.display = 'block';
+            valid = false;
+          } else {
+            phoneError.style.display = 'none';
+          }
+
+          if (!valid) return;
+
+          var fakeNum = '#HF-' + Math.floor(10000 + Math.random() * 90000);
+          var cart = HuafengCart.loadCart();
+          var totalCount = HuafengCart.getTotalCount(cart);
+          var totalPrice = HuafengCart.formatPrice(HuafengCart.getTotalPrice(cart, HuafengData));
+
+          document.getElementById('modal-order-number').textContent = fakeNum;
+          document.getElementById('modal-client-name').textContent = name;
+          document.getElementById('modal-client-phone').textContent = phone;
+          document.getElementById('modal-client-count').textContent = totalCount + ' article(s)';
+          document.getElementById('modal-client-total').textContent = totalPrice;
+
+          modal.classList.add('active');
+        });
+      }
+
+      function closeModal() {
+        modal.classList.remove('active');
+      }
+
+      if (btnCloseModal) btnCloseModal.addEventListener('click', closeModal);
+      if (btnModalDone) btnModalDone.addEventListener('click', closeModal);
+      modal.addEventListener('click', function (e) {
+        if (e.target === modal) closeModal();
+      });
+
+      function escapeHtml(str) {
+        if (!str) return '';
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#039;');
+      }
+
+      // Écouter les mises à jour du panier venant d'ailleurs
+      window.addEventListener('huafeng:cart-updated', function () {
+        refreshCartDisplay();
+      });
+
+      refreshCartDisplay();
+    });
+  </script>
+</body>
+</html>

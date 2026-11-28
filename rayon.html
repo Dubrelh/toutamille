@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rayon — Huafeng Tout à 1000 FCFA</title>
+  <meta name="description" content="Découvrez les articles disponibles dans ce rayon au magasin Huafeng Tout à 1000 FCFA à Akwa Douche, Douala.">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- En-tête généré par layout.js (Navbar Jaune) -->
+  <div id="layout-header"></div>
+
+  <main id="main-content">
+    <!-- Bannière Immersive du Rayon -->
+    <section class="full-width-banner" aria-label="Bannière du Rayon">
+      <img id="rayon-banner-img" src="assets/rayon-cuisine.webp" alt="Articles de cuisine du catalogue Huafeng — visuel illustratif" class="banner-bg-img" onerror="this.onerror=null; this.src='assets/placeholder.svg';">
+      <div class="banner-overlay"></div>
+      <div class="banner-content-wrapper">
+        <nav aria-label="Fil d'Ariane" style="margin-bottom: 8px;">
+          <p style="font-size: 0.88rem; color: #FAF8F5;">
+            <a href="index.html" style="text-decoration: underline; color: var(--color-accent);">Accueil</a> &gt; 
+            <a href="rayons.html" style="text-decoration: underline; color: var(--color-accent);">Les Rayons</a> &gt; 
+            <span id="breadcrumb-current">Rayon</span>
+          </p>
+        </nav>
+        <span class="banner-badge" id="rayon-badge-name">RAYON EN VEDETTE</span>
+        <h1 class="banner-title" id="rayon-title" style="font-size: 1.7rem;">Sélection du Rayon</h1>
+        <p class="banner-desc" id="rayon-desc" style="font-size: 0.92rem; margin-bottom: 12px;">
+          Tous les articles de ce rayon sont proposés au tarif unique de 1 000 FCFA en magasin à Akwa Douche.
+        </p>
+        <div class="banner-actions">
+          <span style="display: inline-flex; align-items: center; gap: 8px; font-family: var(--font-heading); font-size: 1rem; font-weight: 800; background-color: var(--color-accent); color: var(--color-ink); padding: 6px 16px; border-radius: var(--radius-badge);">
+            <strong id="rayon-item-count">0 articles</strong> à 1 000 FCFA
+          </span>
+          <a href="panier.html" class="btn btn-primary btn-sm">Voir mon panier</a>
+        </div>
+      </div>
+    </section>
+
+    <div class="container" style="padding-top: 18px;">
+      <!-- Navigation rapide entre les 4 rayons -->
+      <section style="margin-bottom: 16px;">
+        <div class="filter-pills" id="nav-other-rayons">
+          <a href="rayon.html?r=cuisine" class="pill-filter" id="pill-cuisine">Cuisine &amp; Table</a>
+          <a href="rayon.html?r=maison" class="pill-filter" id="pill-maison">Maison &amp; Déco</a>
+          <a href="rayon.html?r=electronique" class="pill-filter" id="pill-electronique">Électronique</a>
+          <a href="rayon.html?r=beaute" class="pill-filter" id="pill-beaute">Beauté &amp; Soins</a>
+          <a href="rayons.html" class="pill-filter" style="margin-left: auto;">Tous les rayons</a>
+        </div>
+      </section>
+
+      <!-- Filtres et Recherche dans ce rayon -->
+      <section class="section" style="padding-top: 0;">
+        <div class="filter-bar">
+          <div class="search-box">
+            <input type="search" id="rayon-search-input" class="search-input" placeholder="Filtrer dans ce rayon (ex: inox, verre...)" aria-label="Recherche dans ce rayon">
+            <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+          </div>
+          <div style="display: flex; align-items: center; gap: 10px;">
+            <label style="display: inline-flex; align-items: center; gap: 6px; font-size: 0.9rem; font-weight: 700; cursor: pointer; user-select: none;">
+              <input type="checkbox" id="filter-only-new" style="width: 18px; height: 18px; accent-color: var(--color-primary);">
+              <span>Nouveautés uniquement</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Compteur de résultats -->
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;">
+          <p style="font-size: 0.92rem; color: var(--color-muted);">
+            Articles disponibles : <strong id="results-count" style="color: var(--color-primary); font-size: 1.02rem;">0 article</strong>
+          </p>
+        </div>
+
+        <!-- Grille des produits -->
+        <div class="products-grid" id="rayon-products-grid">
+          <!-- Rempli immédiatement -->
+        </div>
+      </section>
+
+      <!-- Recommandations croisées -->
+      <section class="section" style="padding-top: 10px;">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">Recommandations pour vous</h2>
+            <p class="section-desc">Quelques incontournables sélectionnés dans nos autres rayons à 1 000 FCFA.</p>
+          </div>
+        </div>
+
+        <div class="products-grid" id="recommendations-products-grid">
+          <!-- Rempli immédiatement par ui.js -->
+        </div>
+      </section>
+
+      <!-- Rappel pratique Huafeng Akwa -->
+      <section class="section" style="padding-bottom: 44px;">
+        <div style="background-color: var(--color-surface); border-radius: var(--radius-card); box-shadow: var(--shadow-card); padding: 22px; display: flex; flex-direction: column; gap: 10px;">
+          <div style="display: flex; align-items: center; gap: 10px;">
+            <div style="width: 38px; height: 38px; border-radius: var(--radius-badge); background-color: var(--color-surface-subtle); display: flex; align-items: center; justify-content: center; color: var(--color-primary);">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+            </div>
+            <h2 style="font-size: 1.15rem;">Rappel pratique pour vos achats</h2>
+          </div>
+          <p class="text-muted" style="font-size: 0.9rem;">
+            Les articles exposés sur ce site de démonstration sont vendus exclusivement en magasin physique à <strong>Akwa, Douche, Douala</strong>. Tarif unique : <strong>1 000 FCFA</strong> l'unité.
+          </p>
+          <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 4px;">
+            <a href="acces.html" class="btn btn-primary btn-sm">Plan d'accès au magasin</a>
+            <a href="https://wa.me/237691855151" class="btn btn-accent btn-sm" target="_blank" rel="noopener noreferrer">WhatsApp direct</a>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Pied de page généré par layout.js (Footer Jaune) -->
+  <div id="layout-footer"></div>
+
+  <!-- Scripts -->
+  <script src="js/data.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/ui.js"></script>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      if (!window.HuafengData || !window.HuafengUI) return;
+
+      var bannerImages = {
+        'cuisine': 'assets/rayon-cuisine.webp',
+        'maison': 'assets/rayon-maison.webp',
+        'electronique': 'assets/rayon-electronique.webp',
+        'beaute': 'assets/rayon-beaute.webp'
+      };
+      var bannerAlts = {
+        'cuisine': "Articles du rayon Cuisine présentés avec le tarif unique de 1 000 FCFA — visuel illustratif",
+        'maison': "Articles de décoration du rayon Maison — visuel illustratif du catalogue Huafeng",
+        'electronique': "Accessoires électroniques du catalogue Huafeng — visuel illustratif",
+        'beaute': "Articles du rayon Beauté et soins — visuel illustratif du catalogue Huafeng"
+      };
+
+      var urlParams = new URLSearchParams(window.location.search);
+      var rayonId = urlParams.get('r');
+      if (!rayonId || !HuafengData.getRayonById(rayonId)) {
+        rayonId = 'cuisine';
+      }
+
+      var currentRayon = HuafengData.getRayonById(rayonId);
+      var totalRayonCount = HuafengData.getRayonCount(rayonId);
+
+      document.title = currentRayon.nom + ' — Huafeng Tout à 1000 FCFA';
+      document.getElementById('breadcrumb-current').textContent = currentRayon.nom;
+      document.getElementById('rayon-title').textContent = currentRayon.nom;
+      document.getElementById('rayon-desc').textContent = currentRayon.description;
+      document.getElementById('rayon-badge-name').textContent = 'RAYON ' + currentRayon.nom.toUpperCase();
+      document.getElementById('rayon-item-count').textContent = totalRayonCount + ' articles';
+
+      var bannerImgEl = document.getElementById('rayon-banner-img');
+      if (bannerImgEl && bannerImages[rayonId]) {
+        bannerImgEl.src = bannerImages[rayonId];
+        bannerImgEl.alt = bannerAlts[rayonId];
+      }
+
+      var activePill = document.getElementById('pill-' + rayonId);
+      if (activePill) activePill.classList.add('active');
+
+      var searchInput = document.getElementById('rayon-search-input');
+      var onlyNewCheckbox = document.getElementById('filter-only-new');
+      var productsGrid = document.getElementById('rayon-products-grid');
+      var resultsCountEl = document.getElementById('results-count');
+
+      function updateRayonGrid() {
+        var query = searchInput ? searchInput.value : '';
+        var onlyNew = onlyNewCheckbox ? onlyNewCheckbox.checked : false;
+
+        var filtered = HuafengData.filterProducts({
+          rayon: rayonId,
+          search: query,
+          onlyNew: onlyNew
+        });
+
+        resultsCountEl.textContent = filtered.length + ' article' + (filtered.length > 1 ? 's' : '') + ' à 1 000 FCFA';
+        HuafengUI.renderProductsGrid(productsGrid, filtered);
+      }
+
+      if (searchInput) searchInput.addEventListener('input', updateRayonGrid);
+      if (onlyNewCheckbox) onlyNewCheckbox.addEventListener('change', updateRayonGrid);
+
+      updateRayonGrid();
+
+      var recGrid = document.getElementById('recommendations-products-grid');
+      if (recGrid) {
+        var allOther = HuafengData.getAllProducts().filter(function (p) {
+          return p.rayon !== rayonId;
+        });
+        HuafengUI.renderProductsGrid(recGrid, allOther.slice(0, 4));
+      }
+    });
+  </script>
+</body>
+</html>
