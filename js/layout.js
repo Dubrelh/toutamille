@@ -179,6 +179,11 @@
           '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>' +
           '<span>Rayons</span>' +
         '</a>' +
+        '<a href="panier.html" class="mobile-nav-item ' + (activePage === 'panier' ? 'active' : '') + '">' +
+          '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>' +
+          '<span class="mobile-nav-badge layout-cart-count" id="mobile-cart-count">' + cartCount + '</span>' +
+          '<span>Panier</span>' +
+        '</a>' +
         '<a href="arrivages.html" class="mobile-nav-item ' + (activePage === 'arrivages' ? 'active' : '') + '">' +
           '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>' +
           '<span>Nouveautés</span>' +
@@ -186,11 +191,6 @@
         '<a href="promotion.html" class="mobile-nav-item ' + (activePage === 'promotion' ? 'active' : '') + '">' +
           '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 12v8H4v-8M2 7h20v5H2zM12 7v13M12 7H7.5A2.5 2.5 0 1 1 12 4.5V7zm0 0h4.5A2.5 2.5 0 1 0 12 4.5V7z"></path></svg>' +
           '<span>Promo</span>' +
-        '</a>' +
-        '<a href="panier.html" class="mobile-nav-item ' + (activePage === 'panier' ? 'active' : '') + '">' +
-          '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>' +
-          '<span class="mobile-nav-badge layout-cart-count" id="mobile-cart-count">' + cartCount + '</span>' +
-          '<span>Panier</span>' +
         '</a>' +
       '</nav>';
 
