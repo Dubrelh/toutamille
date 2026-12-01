@@ -1,8 +1,8 @@
 /**
  * cart.js - Huafeng Tout à 1000 FCFA
  * Logique pure du panier : ajout, suppression, modification de quantité,
- * totaux et persistance ultra-résiliente multi-niveaux (localStorage, sessionStorage, window.name).
- * Compatible Node.js et navigateurs avec protocole file:/// ou http://.
+ * totaux et persistance multi-canaux avec horodatage (localStorage, sessionStorage, window.name).
+ * Compatible Node.js et navigateurs (http:// ou file://).
  */
 
 (function (root, factory) {
@@ -16,8 +16,6 @@
 
   var STORAGE_KEY = 'huafeng_cart_v1';
   var PRICE_PER_ITEM = 1000;
-
-  // Mémoire en cache de secours
   var inMemoryFallback = [];
 
   function cloneCart(cart) {
@@ -158,92 +156,106 @@
     return str + ' FCFA';
   }
 
-  /**
-   * Chargement ultra-résilient :
-   * 1. localStorage
-   * 2. sessionStorage
-   * 3. window.name (clé magique pour file:///)
-   * 4. inMemoryFallback
-   */
+  function sanitizeArray(arr, productsData) {
+    if (!Array.isArray(arr)) return [];
+    var sanitized = [];
+    for (var i = 0; i < arr.length; i++) {
+      var it = arr[i];
+      if (it && typeof it === 'object' && it.productId) {
+        var pid = String(it.productId);
+        var q = parseInt(it.quantity, 10);
+        if (!isNaN(q) && q > 0) {
+          if (!productsData || productExists(pid, productsData)) {
+            sanitized.push({
+              productId: pid,
+              quantity: q
+            });
+          }
+        }
+      }
+    }
+    return sanitized;
+  }
+
+  function parsePayload(raw, productsData) {
+    if (!raw || typeof raw !== 'string') return null;
+    try {
+      var parsed = JSON.parse(raw);
+      if (Array.isArray(parsed)) {
+        return {
+          ts: 0,
+          items: sanitizeArray(parsed, productsData)
+        };
+      }
+      if (parsed && typeof parsed === 'object' && Array.isArray(parsed.items)) {
+        return {
+          ts: Number(parsed.ts) || 0,
+          items: sanitizeArray(parsed.items, productsData)
+        };
+      }
+      return { ts: 0, items: [] };
+    } catch (e) {
+      return null;
+    }
+  }
+
   function loadCart(key, storageEngine, productsData) {
     var storageKey = key || STORAGE_KEY;
 
-    // Si storageEngine explicite passé (ex: tests Node.js)
     if (storageEngine) {
       try {
         var rawCustom = storageEngine.getItem(storageKey);
         if (!rawCustom) return [];
-        return parseAndSanitize(rawCustom, productsData);
+        var customPayload = parsePayload(rawCustom, productsData);
+        return customPayload ? customPayload.items : [];
       } catch (e) {
         return [];
       }
     }
 
-    var raw = null;
+    var candidates = [];
 
-    // 1. Tenter localStorage
+    // 1. localStorage
     try {
       if (typeof window !== 'undefined' && window.localStorage) {
-        raw = window.localStorage.getItem(storageKey);
+        var lsPayload = parsePayload(window.localStorage.getItem(storageKey), productsData);
+        if (lsPayload) candidates.push(lsPayload);
       }
     } catch (e1) {}
 
-    // 2. Tenter sessionStorage
-    if (!raw) {
-      try {
-        if (typeof window !== 'undefined' && window.sessionStorage) {
-          raw = window.sessionStorage.getItem(storageKey);
-        }
-      } catch (e2) {}
-    }
+    // 2. sessionStorage
+    try {
+      if (typeof window !== 'undefined' && window.sessionStorage) {
+        var ssPayload = parsePayload(window.sessionStorage.getItem(storageKey), productsData);
+        if (ssPayload) candidates.push(ssPayload);
+      }
+    } catch (e2) {}
 
-    // 3. Tenter window.name (fonctionne toujours entre fichiers locaux)
-    if (!raw && typeof window !== 'undefined' && window.name) {
-      try {
-        if (window.name.indexOf('HF_CART:') === 0) {
-          raw = window.name.substring(8);
-        }
-      } catch (e3) {}
-    }
+    // 3. window.name (partagé entre pages locales en file://)
+    try {
+      if (typeof window !== 'undefined' && window.name && window.name.indexOf('HF_CART:') === 0) {
+        var wnPayload = parsePayload(window.name.substring(8), productsData);
+        if (wnPayload) candidates.push(wnPayload);
+      }
+    } catch (e3) {}
 
-    if (!raw) {
+    if (candidates.length === 0) {
       return inMemoryFallback.slice();
     }
 
-    var sanitized = parseAndSanitize(raw, productsData);
-    inMemoryFallback = sanitized.slice();
-    return sanitized;
-  }
-
-  function parseAndSanitize(raw, productsData) {
-    try {
-      var parsed = JSON.parse(raw);
-      if (!Array.isArray(parsed)) return [];
-      var sanitized = [];
-      for (var i = 0; i < parsed.length; i++) {
-        var it = parsed[i];
-        if (it && typeof it === 'object' && it.productId) {
-          var pid = String(it.productId);
-          var q = parseInt(it.quantity, 10);
-          if (!isNaN(q) && q > 0) {
-            if (!productsData || productExists(pid, productsData)) {
-              sanitized.push({
-                productId: pid,
-                quantity: q
-              });
-            }
-          }
-        }
+    // Choisir le candidat le plus récent (et à timestamp égal, celui qui a des articles)
+    var best = candidates[0];
+    for (var i = 1; i < candidates.length; i++) {
+      var c = candidates[i];
+      if (c.ts > best.ts || (c.ts === best.ts && c.items.length > best.items.length)) {
+        best = c;
       }
-      return sanitized;
-    } catch (e) {
-      return [];
     }
+
+    inMemoryFallback = best.items.slice();
+    return best.items;
   }
 
-  /**
-   * Sauvegarde ultra-résiliente dans tous les canaux
-   */
   function saveCart(cart, key, storageEngine) {
     var storageKey = key || STORAGE_KEY;
     var sanitized = Array.isArray(cart) ? cart.map(function (it) {
@@ -254,39 +266,40 @@
     }) : [];
 
     inMemoryFallback = sanitized.slice();
-    var jsonString = JSON.stringify(sanitized);
 
     if (storageEngine) {
       try {
-        storageEngine.setItem(storageKey, jsonString);
+        storageEngine.setItem(storageKey, JSON.stringify(sanitized));
         return true;
       } catch (e) {
         return false;
       }
     }
 
+    var envelope = JSON.stringify({
+      ts: Date.now(),
+      items: sanitized
+    });
+
     var savedAny = false;
 
-    // 1. localStorage
     try {
       if (typeof window !== 'undefined' && window.localStorage) {
-        window.localStorage.setItem(storageKey, jsonString);
+        window.localStorage.setItem(storageKey, envelope);
         savedAny = true;
       }
     } catch (e1) {}
 
-    // 2. sessionStorage
     try {
       if (typeof window !== 'undefined' && window.sessionStorage) {
-        window.sessionStorage.setItem(storageKey, jsonString);
+        window.sessionStorage.setItem(storageKey, envelope);
         savedAny = true;
       }
     } catch (e2) {}
 
-    // 3. window.name
     try {
       if (typeof window !== 'undefined') {
-        window.name = 'HF_CART:' + jsonString;
+        window.name = 'HF_CART:' + envelope;
         savedAny = true;
       }
     } catch (e3) {}

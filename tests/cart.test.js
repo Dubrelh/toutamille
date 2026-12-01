@@ -171,6 +171,20 @@ describe('HuafengCart - Logique du panier', () => {
 });
 
 describe('HuafengData - Filtres et recherche de données', () => {
+  test('Le catalogue de démonstration expose plusieurs rayons et un catalogue enrichi', () => {
+    const rayons = HuafengData.getRayons();
+    const products = HuafengData.getAllProducts();
+
+    assert.ok(rayons.length > 4, 'Le catalogue doit proposer plus de quatre rayons');
+    assert.ok(products.length > 17, 'Le catalogue doit proposer plus de dix-sept produits');
+    rayons.forEach((rayon) => {
+      assert.ok(HuafengData.getRayonCount(rayon.id) > 0, `Le rayon ${rayon.id} doit contenir au moins un article`);
+      HuafengData.filterProducts({ rayon: rayon.id }).forEach((product) => {
+        assert.equal(product.rayon, rayon.id);
+      });
+    });
+  });
+
   test('Tous les produits sont au prix unique strict de 1 000 FCFA', () => {
     const all = HuafengData.getAllProducts();
     assert.ok(all.length >= 10, 'Il doit y avoir des produits réels répertoriés');

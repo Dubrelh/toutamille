@@ -23,8 +23,8 @@
           </p>
         </nav>
         <span class="banner-badge">DÉBALLAGES EN COURS</span>
-        <h1 class="banner-title" style="font-size: 1.7rem;">Nouveautés &amp; Nouveaux Arrivages</h1>
-        <p class="banner-desc" style="font-size: 0.92rem; margin-bottom: 12px;">
+        <h1 class="banner-title">Nouveautés &amp; Nouveaux Arrivages</h1>
+        <p class="banner-desc" style="margin-bottom: 12px;">
           Articles tout juste réceptionnés et mis en rayon à Akwa Douche. Prix fixe garanti de 1 000 FCFA sur l'ensemble des arrivages.
         </p>
         <div class="banner-actions">
@@ -54,11 +54,7 @@
             <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
           </div>
           <div class="filter-pills" id="new-filter-pills">
-            <button type="button" class="pill-filter active" data-rayon="all">Tous les arrivages</button>
-            <button type="button" class="pill-filter" data-rayon="cuisine">Cuisine</button>
-            <button type="button" class="pill-filter" data-rayon="maison">Maison</button>
-            <button type="button" class="pill-filter" data-rayon="electronique">Électronique</button>
-            <button type="button" class="pill-filter" data-rayon="beaute">Beauté</button>
+            <button type="button" class="pill-filter active" data-rayon="all">Tous (<span data-new-count="all">0</span>)</button>
           </div>
         </div>
 
@@ -124,6 +120,28 @@
 
       var totalNew = HuafengData.getNewCount();
       document.getElementById('badge-total-new').textContent = totalNew + ' nouveautés';
+      var filterContainer = document.getElementById('new-filter-pills');
+      HuafengData.getRayons().forEach(function (rayon) {
+        var button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'pill-filter';
+        button.setAttribute('data-rayon', rayon.id);
+        button.appendChild(document.createTextNode(rayon.nom + ' ('));
+        var count = document.createElement('span');
+        count.setAttribute('data-new-count', rayon.id);
+        count.textContent = HuafengData.filterProducts({ onlyNew: true, rayon: rayon.id }).length;
+        button.appendChild(count);
+        button.appendChild(document.createTextNode(')'));
+        filterContainer.appendChild(button);
+      });
+
+      document.querySelectorAll('[data-new-count]').forEach(function (count) {
+        var rayonId = count.getAttribute('data-new-count');
+        var products = rayonId === 'all'
+          ? HuafengData.getNewProducts()
+          : HuafengData.filterProducts({ onlyNew: true, rayon: rayonId });
+        count.textContent = products.length;
+      });
 
       var currentRayon = '';
       var searchInput = document.getElementById('new-search');

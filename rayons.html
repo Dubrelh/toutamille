@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Les Rayons du Magasin — Huafeng Tout à 1000 FCFA</title>
-  <meta name="description" content="Découvrez tous les rayons de Huafeng Tout à 1000 FCFA à Akwa Douche, Douala : Cuisine, Maison, Petit Électronique et Beauté.">
+  <meta name="description" content="Découvrez les rayons de Huafeng Tout à 1000 FCFA à Akwa Douche, Douala : cuisine, maison, électronique, beauté, rangement et accessoires.">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -23,9 +23,9 @@
           </p>
         </nav>
         <span class="banner-badge">UNIVERS DU MAGASIN</span>
-        <h1 class="banner-title" style="font-size: 1.7rem;">Les Rayons du Magasin Huafeng</h1>
-        <p class="banner-desc" style="font-size: 0.92rem; margin-bottom: 0;">
-          Explorez nos 4 univers : Cuisine, Maison, Petit Électronique et Beauté. Tout est au tarif fixe de 1 000 FCFA l'unité.
+        <h1 class="banner-title">Les Rayons du Magasin Huafeng</h1>
+        <p class="banner-desc" style="margin-bottom: 0;">
+          Explorez nos univers : Cuisine, Maison, Petit Électronique, Beauté, Rangement et Accessoires. Tout est au tarif fixe de 1 000 FCFA l'unité.
         </p>
       </div>
     </section>
@@ -35,7 +35,7 @@
       <section class="section" style="padding-top: 0;">
         <div class="section-header">
           <div>
-            <h2 class="section-title">Les 4 Univers</h2>
+            <h2 class="section-title">Nos univers</h2>
             <p class="section-desc">Choisissez un univers pour voir l'ensemble de ses références disponibles.</p>
           </div>
         </div>
@@ -62,10 +62,6 @@
           </div>
           <div class="filter-pills" id="rayon-filter-pills">
             <button type="button" class="pill-filter active" data-filter="all">Tous (<span id="count-all">0</span>)</button>
-            <button type="button" class="pill-filter" data-filter="cuisine">Cuisine (<span id="count-cuisine">0</span>)</button>
-            <button type="button" class="pill-filter" data-filter="maison">Maison (<span id="count-maison">0</span>)</button>
-            <button type="button" class="pill-filter" data-filter="electronique">Électronique (<span id="count-electronique">0</span>)</button>
-            <button type="button" class="pill-filter" data-filter="beaute">Beauté (<span id="count-beaute">0</span>)</button>
           </div>
         </div>
 
@@ -99,14 +95,28 @@
       });
 
       document.getElementById('count-all').textContent = HuafengData.getAllProducts().length;
-      document.getElementById('count-cuisine').textContent = HuafengData.getRayonCount('cuisine');
-      document.getElementById('count-maison').textContent = HuafengData.getRayonCount('maison');
-      document.getElementById('count-electronique').textContent = HuafengData.getRayonCount('electronique');
-      document.getElementById('count-beaute').textContent = HuafengData.getRayonCount('beaute');
+      var filterContainer = document.getElementById('rayon-filter-pills');
+      rayons.forEach(function (rayon) {
+        var button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'pill-filter';
+        button.setAttribute('data-filter', rayon.id);
+        button.appendChild(document.createTextNode(rayon.nom + ' ('));
+        var count = document.createElement('span');
+        count.id = 'count-' + rayon.id;
+        count.textContent = HuafengData.getRayonCount(rayon.id);
+        button.appendChild(count);
+        button.appendChild(document.createTextNode(')'));
+        filterContainer.appendChild(button);
+      });
 
       var currentRayonFilter = '';
       var searchInput = document.getElementById('catalog-search');
       var catalogGrid = document.getElementById('catalog-products-grid');
+      var params = new URLSearchParams(window.location.search);
+      var initialQuery = params.get('q') || '';
+      var favoritesOnly = params.get('favoris') === '1';
+      if (searchInput) searchInput.value = initialQuery;
 
       function updateCatalog() {
         var searchTerm = searchInput ? searchInput.value : '';
@@ -115,6 +125,11 @@
           search: searchTerm
         };
         var filtered = HuafengData.filterProducts(criteria);
+        if (favoritesOnly) {
+          var ids = [];
+          try { ids = JSON.parse(localStorage.getItem('huafeng_favorites') || '[]'); } catch (e) {}
+          filtered = filtered.filter(function (product) { return ids.indexOf(product.id) !== -1; });
+        }
         HuafengUI.renderProductsGrid(catalogGrid, filtered);
       }
 

@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Promotion Moto — Huafeng Tout à 1000 FCFA</title>
+  <meta name="description" content="Opération spéciale de démonstration Huafeng Tout à 1000 FCFA : 1 ticket virtuel par tranche de 5 000 FCFA d'achats avec une moto en lot.">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="layout-header"></div>
+
+  <main id="main-content">
+    <div class="container promo-page-stack">
+      <!-- Héros Promotion Moto avec assets/motopromo.png -->
+      <section class="raffle-hero" aria-label="Promotion Moto Huafeng">
+        <div class="raffle-copy">
+          <span class="section-eyebrow">Opération spéciale • Démonstration</span>
+          <h1>Chaque tranche de 5 000 FCFA vous donne 1 ticket</h1>
+          <p>
+            Préparez votre panier à 1 000 FCFA l'article : dès 5 articles (5 000 FCFA), 1 ticket virtuel est généré automatiquement dans cette démonstration pour tenter de remporter la moto mise en avant.
+          </p>
+          <div class="banner-actions" style="margin-top: 4px;">
+            <a href="#promo-products" class="btn btn-accent">Ajouter des articles</a>
+            <a href="panier.html" class="btn btn-primary">Voir mon panier</a>
+          </div>
+        </div>
+        <div class="raffle-media-frame">
+          <img src="assets/motopromo.png" alt="Moto mise en avant pour l'opération promotionnelle Huafeng" class="raffle-moto" loading="eager" onerror="this.onerror=null; this.src='assets/placeholder.svg';">
+        </div>
+      </section>
+
+      <!-- Fonctionnement en 3 étapes -->
+      <section aria-labelledby="promo-steps-title">
+        <div class="section-header">
+          <div>
+            <span class="section-eyebrow">Simple à comprendre</span>
+            <h2 id="promo-steps-title" class="section-title">Fonctionnement en 3 étapes</h2>
+          </div>
+        </div>
+        <div class="steps-grid">
+          <article>
+            <span>1</span>
+            <h3>Préparez vos achats</h3>
+            <p>Ajoutez vos articles préférés au panier à 1 000 FCFA l’unité dans tous nos rayons.</p>
+          </article>
+          <article>
+            <span>2</span>
+            <h3>Atteignez 5 000 FCFA</h3>
+            <p>Chaque tranche complète de 5 000 FCFA (5 articles) génère un ticket virtuel de démonstration.</p>
+          </article>
+          <article>
+            <span>3</span>
+            <h3>Suivez les annonces</h3>
+            <p>Les modalités officielles et dates de tirage sont communiquées sur notre page Facebook et WhatsApp.</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- Jauge interactive liée au panier en temps réel -->
+      <section class="raffle-status-card" aria-live="polite">
+        <div>
+          <span class="section-eyebrow">Votre simulation en direct</span>
+          <h2 id="ticket-count">0 ticket • Démo</h2>
+          <p id="ticket-message" style="margin-top: 4px;">Plus que 5 000 FCFA pour votre premier ticket.</p>
+        </div>
+
+        <div class="ticket-gauge" aria-label="Progression vers le prochain ticket">
+          <div class="ticket-gauge-bar"><span id="ticket-gauge-fill"></span></div>
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;">
+            <strong id="ticket-gauge-label" style="font-size: 0.92rem; color: var(--color-primary);">0 / 5 000 FCFA</strong>
+            <a href="panier.html" class="text-link">Ouvrir mon panier <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+
+        <div class="virtual-tickets" id="virtual-tickets" aria-label="Tickets virtuels obtenus"></div>
+      </section>
+
+      <!-- Règles et informations officielles -->
+      <section class="raffle-rules">
+        <div>
+          <span class="section-eyebrow">Informations</span>
+          <h2>Date du tirage</h2>
+          <p id="raffle-draw-date">Bientôt annoncé</p>
+        </div>
+        <div>
+          <span class="section-eyebrow">Conditions</span>
+          <h2>Modalités de participation</h2>
+          <p id="raffle-conditions">Bientôt annoncé</p>
+        </div>
+      </section>
+
+      <!-- Sélection d'articles pour atteindre rapidement 5 000 FCFA -->
+      <section id="promo-products">
+        <div class="section-header">
+          <div>
+            <span class="section-eyebrow">Complétez votre panier</span>
+            <h2 class="section-title">Articles populaires à 1 000 FCFA</h2>
+          </div>
+          <a href="rayons.html" class="text-link">Tout le catalogue <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="products-grid" id="promo-products-grid"></div>
+      </section>
+    </div>
+  </main>
+
+  <div id="layout-footer"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/tombola-config.js"></script>
+  <script src="js/raffle.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/ui.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      function updatePromoView() {
+        var cart = HuafengCart.loadCart();
+        var total = HuafengCart.getTotalPrice(cart, HuafengData);
+        var tickets = HuafengRaffle.getTicketCount(total);
+        var remaining = HuafengRaffle.getRemainingAmount(total);
+
+        document.getElementById('ticket-count').textContent = tickets + ' ticket' + (tickets > 1 ? 's' : '') + ' • Démo';
+        document.getElementById('ticket-message').textContent = remaining === 5000 && tickets === 0
+          ? 'Plus que 5 000 FCFA pour votre premier ticket.'
+          : 'Total panier : ' + HuafengCart.formatPrice(total) + ' — Plus que ' + HuafengCart.formatPrice(remaining) + ' pour votre prochain ticket.';
+
+        var progress = total % HuafengRaffle.THRESHOLD;
+        document.getElementById('ticket-gauge-fill').style.width = Math.min(100, (progress / HuafengRaffle.THRESHOLD) * 100) + '%';
+        document.getElementById('ticket-gauge-label').textContent = HuafengCart.formatPrice(progress) + ' / ' + HuafengCart.formatPrice(HuafengRaffle.THRESHOLD);
+
+        var ticketsEl = document.getElementById('virtual-tickets');
+        ticketsEl.innerHTML = '';
+        for (var i = 1; i <= Math.min(tickets, 10); i++) {
+          var ticket = document.createElement('span');
+          ticket.className = 'virtual-ticket';
+          ticket.textContent = 'TICKET ' + i + ' • DÉMO';
+          ticket.style.animationDelay = ((i - 1) * 90) + 'ms';
+          ticketsEl.appendChild(ticket);
+        }
+        if (tickets > 10) {
+          var extra = document.createElement('span');
+          extra.className = 'virtual-ticket';
+          extra.textContent = '+ ' + (tickets - 10) + ' ticket(s) • Démo';
+          ticketsEl.appendChild(extra);
+        }
+      }
+
+      document.getElementById('raffle-draw-date').textContent = HuafengRaffle.formatDrawDate(HuafengTombolaConfig);
+      document.getElementById('raffle-conditions').textContent = HuafengTombolaConfig.conditions || 'Bientôt annoncé';
+
+      var promoGrid = document.getElementById('promo-products-grid');
+      if (promoGrid && window.HuafengData && window.HuafengUI) {
+        var featured = HuafengData.getFeaturedProducts().slice(0, 4);
+        HuafengUI.renderProductsGrid(promoGrid, featured);
+      }
+
+      updatePromoView();
+      window.addEventListener('huafeng:cart-updated', updatePromoView);
+    });
+  </script>
+</body>
+</html>

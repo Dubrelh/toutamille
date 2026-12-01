@@ -97,10 +97,16 @@
             <!-- Bouton test direct pour remplir en 1 clic -->
             <button type="button" class="btn btn-primary" id="btn-demo-fill-cart">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg>
-              <span>Ajouter 3 articles pour tester le panier</span>
+              <span>Ajouter 4 unités pour tester le panier</span>
             </button>
             <a href="rayons.html" class="btn btn-secondary">Explorer le catalogue</a>
           </div>
+        </div>
+
+        <div class="cart-raffle-gauge" id="cart-raffle-gauge">
+          <div><strong id="cart-ticket-count">0 ticket • Démo</strong><span id="cart-ticket-message">Plus que 5 000 FCFA pour votre prochain ticket.</span></div>
+          <div class="ticket-gauge-bar"><span id="cart-ticket-fill"></span></div>
+          <a href="promotion.html" class="text-link">Voir le fonctionnement de la promotion →</a>
         </div>
 
         <!-- État Panier Rempli -->
@@ -156,12 +162,12 @@
 
               <div style="margin-top: 16px;">
                 <button type="submit" class="btn btn-primary" style="width: 100%; min-height: 44px;">
-                  <span>Valider la commande (Simulation)</span>
+                  <span>Valider la précommande</span>
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
                 </button>
               </div>
               <p style="font-size: 0.8rem; color: var(--color-muted); text-align: center; margin-top: 8px;">
-                Simulation de démonstration. Aucun paiement exigé en ligne.
+                Précommande de démonstration. Aucun paiement ni commande n'est transmis.
               </p>
             </form>
           </div>
@@ -171,7 +177,7 @@
   </main>
 
   <!-- Modal Récapitulatif Démo -->
-  <div id="order-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+  <div id="order-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-hidden="true" inert>
     <div class="modal-card">
       <div style="display: flex; align-items: center; justify-content: space-between;">
         <span class="demo-banner-badge">Simulation Réussie</span>
@@ -183,15 +189,15 @@
       <div class="demo-alert-notice" role="alert">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
         <div>
-          <strong>Démonstration : aucune commande n'est envoyée.</strong><br>
+          <strong>Démonstration : aucune précommande n'est envoyée.</strong><br>
           Aucun paiement requis, aucune transmission réseau effectuée.
         </div>
       </div>
 
       <div>
-        <h2 id="modal-title" style="font-size: 1.3rem; margin-bottom: 4px;">Récapitulatif de votre sélection</h2>
+        <h2 id="modal-title" style="font-size: 1.3rem; margin-bottom: 4px;">Coupon de précommande</h2>
         <p class="text-muted" style="font-size: 0.88rem;">
-          Numéro fictif : <strong id="modal-order-number" style="color: var(--color-primary); font-family: var(--font-heading); font-size: 1.1rem;">#HF-00000</strong>
+          Référence : <strong id="modal-order-number" style="color: var(--color-primary); font-family: var(--font-heading); font-size: 1.1rem;">#HF-00000</strong>
         </p>
       </div>
 
@@ -200,6 +206,7 @@
         <div><strong>Téléphone :</strong> <span id="modal-client-phone">-</span></div>
         <div><strong>Lieu de retrait :</strong> Magasin Huafeng (Akwa, Douche, Douala)</div>
         <div><strong>Articles commandés :</strong> <span id="modal-client-count">-</span></div>
+        <div><strong>Détail :</strong> <div id="modal-client-items" style="margin-top: 4px;"></div></div>
         <div style="margin-top: 4px; padding-top: 6px; border-top: 1px solid rgba(0,0,0,0.1); font-size: 1.1rem;">
           <strong>Total estimé sur place :</strong> <span id="modal-client-total" style="font-family: var(--font-heading); font-weight: 800; color: var(--color-primary);">0 FCFA</span>
         </div>
@@ -218,6 +225,7 @@
   <!-- Scripts -->
   <script src="js/data.js"></script>
   <script src="js/cart.js"></script>
+  <script src="js/raffle.js"></script>
   <script src="js/layout.js"></script>
   <script src="js/ui.js"></script>
 
@@ -242,6 +250,15 @@
       function refreshCartDisplay() {
         var cart = HuafengCart.loadCart();
         var totalCount = HuafengCart.getTotalCount(cart);
+        var totalPrice = HuafengCart.getTotalPrice(cart, HuafengData);
+        if (window.HuafengRaffle) {
+          var ticketCount = HuafengRaffle.getTicketCount(totalPrice);
+          var remaining = HuafengRaffle.getRemainingAmount(totalPrice);
+          var progress = totalPrice % window.HuafengRaffle.THRESHOLD;
+          document.getElementById('cart-ticket-count').textContent = ticketCount + ' ticket' + (ticketCount > 1 ? 's' : '') + ' • Démo';
+          document.getElementById('cart-ticket-message').textContent = 'Plus que ' + HuafengCart.formatPrice(remaining) + ' pour votre prochain ticket.';
+          document.getElementById('cart-ticket-fill').style.width = Math.min(100, progress / (window.HuafengRaffle.THRESHOLD / 100)) + '%';
+        }
 
         if (totalCount === 0) {
           emptyView.style.display = 'block';
@@ -333,7 +350,7 @@
           window.dispatchEvent(new CustomEvent('huafeng:cart-updated'));
           refreshCartDisplay();
           if (window.HuafengLayout) {
-            HuafengLayout.showCartToast('3 articles de test ajoutés au panier !');
+            HuafengLayout.showCartToast('4 unités de test ajoutées au panier !');
           }
         });
       }
@@ -393,13 +410,24 @@
           document.getElementById('modal-client-phone').textContent = phone;
           document.getElementById('modal-client-count').textContent = totalCount + ' article(s)';
           document.getElementById('modal-client-total').textContent = totalPrice;
+          var itemDetails = cart.map(function (item) {
+            var product = HuafengData.getProductById(item.productId);
+            return product ? escapeHtml(product.nom) + ' × ' + item.quantity : '';
+          }).filter(Boolean);
+          document.getElementById('modal-client-items').innerHTML = itemDetails.join('<br>');
 
           modal.classList.add('active');
+          modal.removeAttribute('inert');
+          modal.setAttribute('aria-hidden', 'false');
+          btnCloseModal.focus();
         });
       }
 
       function closeModal() {
         modal.classList.remove('active');
+        modal.setAttribute('aria-hidden', 'true');
+        modal.setAttribute('inert', '');
+        document.querySelector('#order-form button[type="submit"]').focus();
       }
 
       if (btnCloseModal) btnCloseModal.addEventListener('click', closeModal);
